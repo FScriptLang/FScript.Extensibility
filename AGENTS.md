@@ -1,5 +1,11 @@
 # Contributor requirements
 
+At task start, read the [FScriptLang Playbook](https://github.com/FScriptLang/Playbook/blob/main/AGENTS.md)
+for organization ownership, dependencies, change impact, and release prerequisites.
+Use the sibling `../Playbook/AGENTS.md` checkout when available, or the linked
+GitHub source otherwise. This file remains the authority for this repository's
+implementation and validation procedures.
+
 Keep this repository independent of FScript.Language and FScript.Runtime.
 Run `make build`, `make test`, `make pack`, `make verify-api`, and `make verify-changelog` before committing.
 Builds must have zero warnings. Features and fixes require automated coverage and specification/architecture updates.

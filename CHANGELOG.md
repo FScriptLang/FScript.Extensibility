@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Link agent development guidance to the organization Playbook.
+
 ## [3.0.0]
 
 - Replace provider spawning and awaiting APIs with cancellable asynchronous operations in SDK 3.
