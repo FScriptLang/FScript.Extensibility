@@ -3,7 +3,7 @@
 The normative public API is `api/PublicAPI.txt`; descriptor fields and mappings
 are documented in the [README](../../README.md). The SDK must not reference
 Language or Runtime, or expose inference witnesses, closure environments, runtime
-state, schedulers, threads, or task workers. FSharp.Core is an explicit dependency.
+state, schedulers, threads, or task workers. SDK 3.0.1 requires FSharp.Core 11.0.102 or later. Hosts loading providers built with this SDK must supply a compatible FSharp.Core 11 assembly.
 
 Public record and union shapes remain frozen within major version 3. Generic
 opaque descriptors carry type parameters and named applications; validation checks

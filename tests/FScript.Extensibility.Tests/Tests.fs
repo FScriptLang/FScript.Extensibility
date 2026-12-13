@@ -20,6 +20,14 @@ type Contracts() =
     let registration = { HostInterop.empty with Types = [HostTypes.describe<Node>(); HostTypes.describe<Data>()]; Unions = [HostTypes.describeUnion<Mode>()] }
     let context = ExternalCallContext((fun _ _ -> failwith "unused"), (fun _ -> failwith "unused"), ignore)
     [<Test>]
+    member _.SdkReferencesHostFSharpCoreIdentity() =
+        let core = typeof<Microsoft.FSharp.Core.Unit>.Assembly.GetName()
+        let reference =
+            typeof<ExternalCallContext>.Assembly.GetReferencedAssemblies()
+            |> Array.find (fun assembly -> assembly.Name = core.Name)
+        Assert.That(reference.FullName, Is.EqualTo(core.FullName))
+
+    [<Test>]
     member _.GenericOpaqueDescriptorChecksIdentityAndArity() =
         let descriptor = { Name = "Cell"; Fields = Map.empty; HostManaged = true; TypeParameters = [0] }
         let registration = { HostInterop.empty with Types = [descriptor] }

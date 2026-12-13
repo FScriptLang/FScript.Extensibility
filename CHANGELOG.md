@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Use the FSharp.Core version supplied by .NET SDK 11.0.101 to avoid assembly version warnings when compiling scripts with providers.
 - Link agent development guidance to the organization Playbook.
 
 ## [3.0.0]

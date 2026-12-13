@@ -1,9 +1,9 @@
 # FScript.Extensibility
 
-Development uses .NET SDK 11.0.100, pinned in `global.json`; tests run on .NET 11.
+Development uses .NET SDK 11.0.101, pinned in `global.json`; tests run on .NET 11.
 The published library continues targeting `netstandard2.1`.
 
-Stable contracts and authoring helpers for FScript extensions. Install `MagnusOpera.FScript.Extensibility` 3.0.0 and open `FScript.Extensibility`. Extensions need no reference to FScript.Language or FScript.Runtime.
+Stable contracts and authoring helpers for FScript extensions. Install `MagnusOpera.FScript.Extensibility` 3.0.1 and open `FScript.Extensibility`. Extensions need no reference to FScript.Language or FScript.Runtime.
 
 ```fsharp
 open FScript.Extensibility
@@ -115,7 +115,7 @@ A provider method is public/static, marked `[<FScriptExternProvider>]`, accepts 
 
 An embedding application additionally references Runtime and converts SDK registrations with `FScript.Runtime.ExtensionBridge.toLanguageRegistration`. Native embedding values stay in Language; CLR conversion belongs in SDK handlers. Callback failures preserve script locations at the Runtime boundary. Language has no SDK dependency and retains its Fable boundary.
 
-The SDK targets `netstandard2.1`, explicitly depends on FSharp.Core, and has no Language, Runtime, TOML, or serialization dependency. Package/file/informational versions follow releases. The unsigned assembly identity stays `FScript.Extensibility, Version=3.0.0.0` throughout compatible 3.x releases. Public record and discriminated-union shapes are frozen in 3.x. SDK 2 hosts and providers must rebuild: SDK 3 removes spawning/awaiting members and the old context constructors.
+The SDK targets `netstandard2.1`, uses the FSharp.Core version selected by the .NET SDK, and has no Language, Runtime, TOML, or serialization dependency. Package/file/informational versions follow releases. The unsigned assembly identity stays `FScript.Extensibility, Version=3.0.0.0` throughout compatible 3.x releases. Public record and discriminated-union shapes are frozen in 3.x. SDK 2 hosts and providers must rebuild: SDK 3 removes spawning/awaiting members and the old context constructors.
 
 ## Development and release
 
